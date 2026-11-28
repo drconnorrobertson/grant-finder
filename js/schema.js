@@ -78,14 +78,14 @@ function getWebSiteSchema() {
   };
 }
 
-function getBlogPostSchema(title, description, datePublished, url) {
+function getBlogPostSchema(title, description, datePublished, url, dateModified = datePublished) {
   return {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     "headline": title,
     "description": description,
     "datePublished": datePublished,
-    "dateModified": datePublished,
+    "dateModified": dateModified,
     "url": url,
     "author": {
       "@type": "Person",
@@ -166,7 +166,8 @@ function injectSchemaAndMeta(pageConfig) {
         pageConfig.blogPost.title,
         pageConfig.blogPost.description,
         pageConfig.blogPost.datePublished,
-        pageConfig.blogPost.url
+        pageConfig.blogPost.url,
+        pageConfig.blogPost.dateModified
       )
     });
   }
